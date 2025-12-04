@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Ảnh</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        .error { color: red; font-weight: bold; }
+        img { width: 200px; margin: 10px; border: 2px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Upload nhiều ảnh PNG (dưới 1MB)</h2>
+
+    <% if (error) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="photos" multiple>
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+
+    <h3>Ảnh đã upload:</h3>
+
+    <% if (images.length > 0) { %>
+        <% images.forEach(img => { %>
+            <img src="<%= img %>">
+        <% }) %>
+    <% } else { %>
+        <p>Chưa có ảnh nào.</p>
+    <% } %>
+
+</body>
+</html>
